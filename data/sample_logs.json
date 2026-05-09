@@ -1,0 +1,41 @@
+[
+  {
+    "timestamp": "2026-05-01T12:15:23Z",
+    "service_name": "payment-service",
+    "log_level": "ERROR",
+    "error_message": "ERROR: Connection timeout while reaching payment gateway request_id=abc123",
+    "stack_trace": "Traceback (most recent call last):\n  File \"payment.py\", line 45, in process_payment\n    connect_to_gateway()\n  File \"gateway.py\", line 12, in connect_to_gateway\n    raise TimeoutError('Connection timed out')\nTimeoutError: Connection timed out",
+    "incident_id": "INC-102",
+    "resolution_notes": "Restarted payment gateway connection pool and increased timeout threshold.",
+    "metadata": {
+      "core_issue": "database gateway timeout",
+      "severity": "HIGH"
+    }
+  },
+  {
+    "timestamp": "2026-05-03T08:05:10Z",
+    "service_name": "user-service",
+    "log_level": "WARN",
+    "error_message": "WARN: Slow response from auth database user_id=1234",
+    "stack_trace": "Traceback (most recent call last):\n  File \"auth.py\", line 88, in authenticate\n    user = db.query('SELECT * FROM users WHERE id=?')\n  File \"db.py\", line 23, in query\n    raise DatabaseTimeout('Query timed out')\nDatabaseTimeout: Query timed out",
+    "incident_id": "INC-114",
+    "resolution_notes": "Optimized database indexes and retried failed auth requests.",
+    "metadata": {
+      "core_issue": "database query timeout",
+      "severity": "MEDIUM"
+    }
+  },
+  {
+    "timestamp": "2026-05-04T17:40:02Z",
+    "service_name": "payment-service",
+    "log_level": "ERROR",
+    "error_message": "ERROR: Failed to parse payment response trace_id=def456",
+    "stack_trace": "Traceback (most recent call last):\n  File \"payment.py\", line 105, in finalize_payment\n    response = json.loads(raw_response)\n  File \"json.py\", line 346, in loads\n    raise ValueError('No JSON object could be decoded')\nValueError: No JSON object could be decoded",
+    "incident_id": "INC-122",
+    "resolution_notes": "Updated response parser to handle empty gateway replies and added retry logic.",
+    "metadata": {
+      "core_issue": "malformed payment gateway payload",
+      "severity": "HIGH"
+    }
+  }
+]

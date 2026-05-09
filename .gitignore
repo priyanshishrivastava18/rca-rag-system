@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual Environment
+.venv/
+venv/
+env/
+
+# VS Code
+.vscode/
+
+# Pytest
+.pytest_cache/
+
+# Environment Variables
+.env
+
+# Logs
+*.log
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# FAISS / Vector DB
+*.faiss
+*.index
+
+# ChromaDB
+chroma_db/
+
+# Model Cache
+.cache/
+huggingface/
+
+# Build Files
+dist/
+build/
+
+# Coverage
+.coverage
+htmlcov/
